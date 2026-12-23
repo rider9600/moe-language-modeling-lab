@@ -1,8 +1,8 @@
-# Mixture of experts, optimizers, and decoding
+# MoE Language Modeling Lab
 
-An independent PyTorch reproduction of the experiment design in
-[Krithik Kambhampati's MoE, optimizers, and decoding repository](https://github.com/krithikkambhampati/moe-optimizers-decoding).
-The default runs use small local datasets to exercise each experiment on CPU.
+A PyTorch lab for comparing sparse expert routing, pretraining optimizers, and
+autoregressive decoding. The built-in datasets let you run all three experiments
+on CPU. The training and evaluation scripts also accept JSONL datasets.
 
 Install dependencies with `python -m pip install -r requirements.txt` in a virtual environment.
 
@@ -40,3 +40,17 @@ recomputes their attention state at each step.
 Use `--stories stories.jsonl` instead of `--prompt` to score a batch of story
 continuations. Each line takes `prompt` and `completion` fields. The final JSON
 record reports generated-token perplexity, mean token F1, and mean decoding time.
+
+## Project layout
+
+| File | Purpose |
+| --- | --- |
+| `model.py` | Causal decoder, feed-forward baselines, and expert routing |
+| `train.py` | Translation training, checkpoint selection, and routing metrics |
+| `optimizers.py` | Five optimizer implementations |
+| `compare.py` | Next-token pretraining benchmark |
+| `decode.py` | Token selection, beam search, and continuation evaluation |
+
+## Reference
+
+Experiment design adapted from [Krithik Kambhampati's MoE, optimizers, and decoding project](https://github.com/krithikkambhampati/moe-optimizers-decoding).
