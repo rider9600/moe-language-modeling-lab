@@ -50,7 +50,3 @@ record reports generated-token perplexity, mean token F1, and mean decoding time
 | `optimizers.py` | Five optimizer implementations |
 | `compare.py` | Next-token pretraining benchmark |
 | `decode.py` | Token selection, beam search, and continuation evaluation |
-
-## Reference
-
-Experiment design adapted from [Krithik Kambhampati's MoE, optimizers, and decoding project](https://github.com/krithikkambhampati/moe-optimizers-decoding).
