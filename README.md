@@ -10,10 +10,12 @@ Install dependencies with `python -m pip install -r requirements.txt` in a virtu
 
 `python train.py --variant top2 --checkpoint results/translation.pt` trains a
 causal character decoder with target-only loss, then reports test perplexity,
-token accuracy and expert routing fractions by source language. Compare
+token accuracy and expert routing fractions by source language. The final JSON
+also reports total and active parameters. The active count includes all shared
+model parameters and only the selected experts in each layer. Compare
 `dense`, `top1`, `top2`, `shared` and `active-match`. The active-matched
 variant uses two experts with half the hidden width of the dense feed-forward
-layer. Router parameters add a small overhead.
+layer. Router parameters and the second expert's output bias add a small overhead.
 
 Pass `--data parallel.jsonl` to train on your own parallel data. Each line
 needs `lang` (`vi` or `ja`), `source` and `target` fields. Splits group

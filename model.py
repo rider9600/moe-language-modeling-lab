@@ -15,6 +15,10 @@ class Experts(nn.Module):
         self.experts = nn.ModuleList(feed_forward(width, hidden) for _ in range(count))
         self.shared = feed_forward(width, hidden) if shared else None
 
+    def inactive_parameter_count(self):
+        parameters_per_expert = sum(parameter.numel() for parameter in self.experts[0].parameters())
+        return (len(self.experts) - self.top_k) * parameters_per_expert
+
     def forward(self, x, valid):
         flat = x.flatten(0, 1)
         probabilities = self.router(flat).softmax(-1)
@@ -68,6 +72,11 @@ class Decoder(nn.Module):
         self.blocks = nn.ModuleList(Block(width, variant) for _ in range(depth))
         self.norm = nn.LayerNorm(width)
         self.output = nn.Linear(width, vocab_size)
+
+    def parameter_counts(self):
+        total = sum(parameter.numel() for parameter in self.parameters())
+        inactive = sum(block.ffn.inactive_parameter_count() for block in self.blocks if not block.dense)
+        return {"total": total, "active_per_token": total - inactive}
 
     def forward(self, tokens):
         positions = torch.arange(tokens.size(1), device=tokens.device)

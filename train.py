@@ -142,7 +142,8 @@ def main():
             best_state = {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
         print(json.dumps({"epoch": epoch + 1, "validation": metrics}))
     model.load_state_dict(best_state)
-    print(json.dumps({"test": evaluate(model, batches[2], args.device)}))
+    print(json.dumps({"variant": args.variant, "parameters": model.parameter_counts(),
+                      "test": evaluate(model, batches[2], args.device)}))
     if args.checkpoint:
         args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
         torch.save({"weights": best_state, "vocab": vocab, "variant": args.variant,
